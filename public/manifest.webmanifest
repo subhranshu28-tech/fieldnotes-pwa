@@ -1,0 +1,18 @@
+{
+  "name": "Fieldnotes — offline-first notes",
+  "short_name": "Fieldnotes",
+  "description": "Write notes offline and sync them when a connection returns.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

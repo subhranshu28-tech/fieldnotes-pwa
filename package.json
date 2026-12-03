@@ -1,0 +1,14 @@
+{
+  "name": "fieldnotes-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency offline-first notes PWA with SQLite persistence and last-write-wins sync",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

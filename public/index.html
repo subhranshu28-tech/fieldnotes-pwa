@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1d4ed8" />
+    <meta
+      name="description"
+      content="Fieldnotes is an offline-first notes PWA with local persistence and last-write-wins sync."
+    />
+    <title>Fieldnotes — offline-first notes</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <img src="/icon.svg" alt="" width="36" height="36" />
+          <div>
+            <h1>Fieldnotes</h1>
+            <p>Write anywhere. Sync when you can.</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="status-pill" class="status-pill" aria-live="polite">
+            <span class="status-dot"></span>
+            <span id="status-label">Checking…</span>
+          </span>
+          <button id="sync-button" class="button button-secondary" type="button">
+            Sync now
+          </button>
+        </div>
+      </header>
+
+      <div id="offline-banner" class="offline-banner" hidden>
+        You’re offline. Notes are saved locally and queued for sync.
+      </div>
+
+      <main>
+        <section class="card editor" aria-labelledby="editor-heading">
+          <div class="section-heading">
+            <div>
+              <h2 id="editor-heading">New note</h2>
+              <p class="muted">Everything is stored in your browser first.</p>
+            </div>
+            <button id="cancel-edit" class="button button-ghost" type="button" hidden>
+              Cancel edit
+            </button>
+          </div>
+
+          <form id="note-form">
+            <label for="title-input">Title</label>
+            <input
+              id="title-input"
+              name="title"
+              type="text"
+              maxlength="120"
+              autocomplete="off"
+              placeholder="Idea for the weekend"
+              required
+            />
+
+            <label for="body-input">Note</label>
+            <textarea
+              id="body-input"
+              name="body"
+              rows="4"
+              maxlength="5000"
+              placeholder="Write your thoughts here…"
+            ></textarea>
+
+            <div class="form-footer">
+              <p class="muted" id="form-hint">Tip: edits are timestamped automatically.</p>
+              <button class="button button-primary" type="submit">Save note</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="notes-section" aria-labelledby="notes-heading">
+          <div class="section-heading">
+            <h2 id="notes-heading">Your notes</h2>
+            <p class="muted"><span id="pending-count">0</span> pending upload</p>
+          </div>
+          <p id="message" class="message" role="status" aria-live="polite">
+            Loading local notes…
+          </p>
+          <ul id="notes-list" class="notes-list"></ul>
+          <p id="last-sync" class="muted last-sync">Never synced</p>
+        </section>
+      </main>
+
+      <footer>
+        Local-first demo · last-write-wins conflict resolution · no authentication
+      </footer>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
