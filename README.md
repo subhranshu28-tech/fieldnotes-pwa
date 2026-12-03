@@ -47,3 +47,14 @@ MIT
 <p align="center">
   <sub>⚡ Built as part of a portfolio of real-world projects across Full-Stack, AI/Data, Mobile, and Systems</sub>
 </p>
+
+## 🚀 How to Run
+
+### Start the Application
+npm start  # serves the PWA with IndexedDB and service worker
+
+### Seed/Initialize Data
+npm run simulate  # simulates offline/online sync scenarios
+
+### Run Tests
+npm test  # runs unit tests for sync and storage
