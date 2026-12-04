@@ -11,6 +11,7 @@ Fieldnotes is a small Progressive Web App that keeps working when the network do
 ## Highlights
 
 - Installable PWA with a manifest and service worker
+- Notes stored in IndexedDB, with the app shell cached for offline use
 - Local-first editing that survives reloads and offline periods
 - Background sync queue for pending changes
 - Last-write-wins merge keyed by `updatedAt`, with deterministic tie-breaking
@@ -85,6 +86,7 @@ fieldnotes-pwa/
 │   ├── app.js             # UI, local storage, sync orchestration
 │   ├── sw.js              # Service worker / offline cache
 │   ├── manifest.webmanifest
+│   ├── core/idb.js        # IndexedDB wrapper
 │   └── core/sync.js       # Pure normalization + merge logic (shared)
 └── tests/
     ├── sync.test.js       # Merge, queue, and normalization rules
